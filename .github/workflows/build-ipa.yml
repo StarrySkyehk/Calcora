@@ -1,0 +1,85 @@
+name: Build iOS IPA
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-ipa:
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify web engine assets
+        run: |
+          test -f Calcora/Web/index.html
+          test -f Calcora/Web/app.js
+          test -f Calcora/Web/styles.css
+          test -f Calcora/Web/js/machine.js
+          test -f Calcora/Web/js/lcd.js
+          test -f Calcora/Web/js/keymap.js
+          ls -la Calcora/Web/js/
+
+      - name: Check Xcode version
+        run: |
+          xcodebuild -version
+          xcrun --show-sdk-version --sdk iphoneos
+
+      - name: Install XcodeGen
+        run: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+          xcodegen --version
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build unsigned iOS Release archive
+        run: |
+          xcodebuild archive \
+            -project Calcora.xcodeproj \
+            -scheme Calcora \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$PWD/build/Calcora.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM=""
+
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p build/ipa/Payload
+          cp -R build/Calcora.xcarchive/Products/Applications/Calcora.app build/ipa/Payload/
+          # Ensure bundled Web assets preserved their directory layout for ES modules
+          test -f build/ipa/Payload/Calcora.app/Web/index.html
+          test -f build/ipa/Payload/Calcora.app/Web/js/machine.js
+          (cd build/ipa && zip -qry ../Calcora-fx50FH-II.ipa Payload)
+          ls -lh build/Calcora-fx50FH-II.ipa
+          unzip -l build/Calcora-fx50FH-II.ipa | head -n 40
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Calcora-fx50FH-II-ipa
+          path: build/Calcora-fx50FH-II.ipa
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Publish GitHub Release on main
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v1.0.0-build.${{ github.run_number }}"
+          gh release create "$TAG" build/Calcora-fx50FH-II.ipa \
+            --title "Calcora fx-50FH II ($TAG)" \
+            --notes "Unsigned iOS IPA built with macOS CI from commit \`${{ github.sha }}\`. Install using AltStore, SideStore, Sideloadly, TrollStore, Feather, or ESign."

@@ -1,0 +1,6 @@
+CalcX Public Beta
+Based on throwingogo-hub/fx-50fh-ii, upstream main 54a25e6.
+Copyright (c) 2026 throwingogo-hub. Upstream MIT license retained in LICENSE.
+The owner-approved generated faceplate has been edited to remove manufacturer, model and examination-approval markings. Artwork permission is separate from the upstream code license.
+This independent, unofficial simulator has no manufacturer or examination-body endorsement.
+Beta software: verify important results against a physical calculator.

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="slate">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <title>Calcora · fx-50FH II</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2327303b'/><rect x='14' y='10' width='36' height='15' rx='4' fill='%23dfeae7'/><rect x='14' y='31' width='10' height='9' rx='3' fill='%23eef2f6'/><rect x='27' y='31' width='10' height='9' rx='3' fill='%23eef2f6'/><rect x='40' y='31' width='10' height='9' rx='3' fill='%23d87a4a'/><rect x='14' y='44' width='10' height='9' rx='3' fill='%23eef2f6'/><rect x='27' y='44' width='10' height='9' rx='3' fill='%23eef2f6'/><rect x='40' y='44' width='10' height='9' rx='3' fill='%234f86d6'/></svg>">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- Top compact status & utility bar -->
+    <header class="topbar" aria-label="Calculator tools">
+      <div class="brand-group">
+        <span class="brand-title">CALCORA</span>
+        <span class="model-pill" id="model-pill">fx-50FH II</span>
+        <span class="mode-pill" id="mode-pill">COMP</span>
+      </div>
+      <nav class="tool-group">
+        <button type="button" class="icon-btn" id="btn-vars" aria-label="Variables" title="Variables">
+          <span class="btn-label" data-i18n="vars">變數</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-studio" aria-label="Program Studio" title="Program Studio">
+          <span class="btn-label" data-i18n="prog">程式</span>
+        </button>
+        <button type="button" class="icon-btn icon-only" id="btn-settings" aria-label="Settings" title="Settings">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main calculator body -->
+    <main class="calculator" id="calculator" aria-label="fx-50FH II Scientific Calculator">
+      <!-- Authentic two-line dot-matrix LCD bezel -->
+      <section class="lcd-section" aria-label="Display">
+        <div class="lcd-bezel">
+          <div class="lcd-glass">
+            <canvas id="lcd" aria-hidden="true"></canvas>
+            <div id="lcd-accessible" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+          </div>
+        </div>
+        <div class="status-strip" id="status-strip">
+          <span class="badge-chip" id="chip-angle">DEG</span>
+          <span class="badge-chip" id="chip-base" hidden>DEC</span>
+          <span class="badge-chip" id="chip-mem" hidden>M</span>
+          <span class="badge-chip" id="chip-bytes" data-i18n-title="progBytes">0 / 680 B</span>
+          <span class="status-toast" id="status-toast" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <!-- Keypad grid: exact fx-50FH II layout -->
+      <section class="keypad" id="keypad" aria-label="Keypad"></section>
+    </main>
+  </div>
+
+  <!-- Variables Sheet -->
+  <div class="sheet-backdrop" id="vars-sheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="vars-title">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 id="vars-title" data-i18n="varsTitle">變數與記憶</h2>
+        <button type="button" class="sheet-close" data-close="vars-sheet" aria-label="Close">×</button>
+      </div>
+      <div class="sheet-body">
+        <div class="vars-grid" id="vars-grid"></div>
+        <p class="sheet-note" data-i18n="varsNote">點選任一變數可複製其數值。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Program Studio Sheet -->
+  <div class="sheet-backdrop" id="studio-sheet" hidden>
+    <div class="sheet sheet-tall" role="dialog" aria-modal="true" aria-labelledby="studio-title">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 id="studio-title">Program Studio</h2>
+        <button type="button" class="sheet-close" data-close="studio-sheet" aria-label="Close">×</button>
+      </div>
+      <div class="sheet-body studio-body">
+        <div class="studio-slots" id="studio-slots" role="tablist">
+          <button type="button" class="slot-tab active" data-slot="0">P1</button>
+          <button type="button" class="slot-tab" data-slot="1">P2</button>
+          <button type="button" class="slot-tab" data-slot="2">P3</button>
+          <button type="button" class="slot-tab" data-slot="3">P4</button>
+        </div>
+
+        <div class="studio-meta">
+          <label class="field-inline">
+            <span data-i18n="progMode">模式</span>
+            <select id="studio-mode">
+              <option value="COMP">COMP</option>
+              <option value="CMPLX">CMPLX</option>
+              <option value="BASE">BASE</option>
+              <option value="SD">SD</option>
+              <option value="REG">REG</option>
+            </select>
+          </label>
+          <label class="field-inline" id="studio-reg-wrap" hidden>
+            <span>REG</span>
+            <select id="studio-reg-type">
+              <option value="Lin">Lin</option>
+              <option value="Log">Log</option>
+              <option value="Exp">Exp</option>
+              <option value="Pwr">Pwr</option>
+              <option value="Inv">Inv</option>
+              <option value="Quad">Quad</option>
+            </select>
+          </label>
+          <span class="studio-bytes" id="studio-bytes">0 / 680 B</span>
+        </div>
+
+        <textarea id="studio-editor" class="studio-editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="?→A: ?→B: A+B◢"></textarea>
+        <p class="studio-hint" data-i18n="studioHint">捷徑：-&gt; 為 →，=&gt; 為 ⇒，&lt;= 為 ≤，&gt;= 為 ≥，&lt;&gt; 為 ≠，~ 為 ◢，/ 改用 ┘ 輸入分數。</p>
+        <div class="studio-error" id="studio-error" hidden></div>
+
+        <div class="studio-actions">
+          <button type="button" class="btn-primary" id="studio-save" data-i18n="save">儲存</button>
+          <button type="button" class="btn-accent" id="studio-run" data-i18n="saveAndRun">儲存並執行</button>
+          <button type="button" class="btn-secondary" id="studio-clear" data-i18n="clearSlot">清空</button>
+        </div>
+
+        <details class="studio-section" id="studio-symbols-wrap">
+          <summary data-i18n="symbolPalette">符號面板（點選插入）</summary>
+          <div id="studio-symbols" class="symbol-groups"></div>
+        </details>
+
+        <details class="studio-section" open>
+          <summary data-i18n="builtInLibrary">內建範例程式</summary>
+          <div id="studio-catalog" class="catalog-list"></div>
+        </details>
+
+        <details class="studio-section">
+          <summary data-i18n="backupRestore">備份與還原（JSON）</summary>
+          <div class="studio-backup-actions">
+            <button type="button" class="btn-secondary" id="studio-copy-backup" data-i18n="copyBackup">複製備份 JSON</button>
+            <button type="button" class="btn-secondary" id="studio-restore-backup" data-i18n="restoreBackup">貼上還原</button>
+          </div>
+          <textarea id="studio-backup-text" class="studio-backup-text" rows="3" spellcheck="false" placeholder='{"version":1,"slots":[...]}'></textarea>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Sheet -->
+  <div class="sheet-backdrop" id="settings-sheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 id="settings-title" data-i18n="settings">設定</h2>
+        <button type="button" class="sheet-close" data-close="settings-sheet" aria-label="Close">×</button>
+      </div>
+      <div class="sheet-body settings-body">
+        <div class="setting-row">
+          <label for="setting-lang" data-i18n="language">語言</label>
+          <select id="setting-lang">
+            <option value="zh-Hant">繁體中文</option>
+            <option value="zh-Hans">简体中文</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <label for="setting-theme" data-i18n="theme">外觀主題</label>
+          <select id="setting-theme">
+            <option value="slate" data-i18n="themeSlate">經典岩灰</option>
+            <option value="dark" data-i18n="themeDark">深邃石墨</option>
+            <option value="light" data-i18n="themeLight">簡潔銀白</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <label for="setting-haptics" data-i18n="haptics">震動回饋</label>
+          <input type="checkbox" id="setting-haptics" class="toggle-switch" checked>
+        </div>
+
+        <div class="setting-row">
+          <label for="setting-sound" data-i18n="sound">按鍵音效</label>
+          <input type="checkbox" id="setting-sound" class="toggle-switch">
+        </div>
+
+        <div class="setting-row">
+          <label for="setting-contrast" data-i18n="contrast">LCD 對比度</label>
+          <input type="range" id="setting-contrast" min="0" max="16" step="1" value="8">
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <label for="setting-unlimited" data-i18n="unlimited">解除 680 B 容量限制</label>
+            <p class="setting-sub" data-i18n="unlimitedNote">僅供本機實驗使用；真機容量仍為 680 B。</p>
+          </div>
+          <input type="checkbox" id="setting-unlimited" class="toggle-switch">
+        </div>
+
+        <div class="about-box">
+          <strong data-i18n="aboutTitle">關於與授權</strong>
+          <p data-i18n="aboutText">
+            Calcora fx-50FH II 是離線 iOS 科學計算器，核心計算引擎採用 CalcX Public Beta / throwingogo-hub/fx-50fh-ii（MIT License）之開源程式碼，機身介面為本應用獨立繪製。獨立開發之非官方模擬器，未獲任何製造商或考試機構認證；重要結果請以實機核對。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

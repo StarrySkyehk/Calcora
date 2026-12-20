@@ -1,0 +1,40 @@
+name: Calcora
+options:
+  bundleIdPrefix: com.starryskyehk
+  deploymentTarget:
+    iOS: "14.0"
+  xcodeVersion: "16.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    GENERATE_INFOPLIST_FILE: NO
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+
+targets:
+  Calcora:
+    type: application
+    platform: iOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: Calcora/Sources
+      - path: Calcora/Resources/Assets.xcassets
+      - path: Calcora/Web
+        buildPhase: resources
+        type: folder
+    info:
+      path: Calcora/Resources/Info.plist
+    settings:
+      base:
+        PRODUCT_NAME: Calcora
+        PRODUCT_BUNDLE_IDENTIFIER: com.starryskyehk.calcora.fx50fh2
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
+        DEVELOPMENT_TEAM: ""
+        INFOPLIST_KEY_CFBundleDisplayName: Calcora
+        ENABLE_BITCODE: NO
